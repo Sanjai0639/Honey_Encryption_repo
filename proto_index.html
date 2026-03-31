@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #eef2ff;
+      color: #111827;
+      display: flex;
+      justify-content: flex-start;
+      padding-left: 10px;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      gap: 50px; /* Added gap between the card and the image */
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 40px 35px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      text-align: center;
+      max-width: 400px;
+      width: 100%;
+      animation: pop 0.6s ease;
+      flex-shrink: 0; /* Prevents card from shrinking if image is too large */
+    }
+
+    .card h1 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 2em;
+      color: #2563eb;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 1em;
+      color: #6b7280;
+      margin-bottom: 25px;
+    }
+
+    .input-group {
+      text-align: left;
+      margin-bottom: 20px;
+    }
+
+    .input-group label {
+      display: block;
+      color: #374151;
+      margin-bottom: 5px;
+      font-weight: 600;
+      font-size: 0.9em;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      background: #f9fafb;
+      color: #111827;
+      font-size: 1em;
+      outline: none;
+      transition: 0.3s ease;
+    }
+
+    .input-group input:focus {
+      background: #ffffff;
+      border-color: #2563eb;
+    }
+
+    .btn {
+      margin-top: 10px;
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 12px 24px;
+      font-weight: bold;
+      border-radius: 12px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: 0.3s ease;
+      width: 100%;
+    }
+
+    .btn:hover {
+      background: #1e40af;
+      transform: scale(1.02);
+    }
+
+    .footer {
+      margin-top: 15px;
+      font-size: 0.9em;
+      color: #6b7280;
+    }
+
+    .footer a {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    
+    .error-message {
+        color: #ef4444;
+        font-size: 0.9em;
+        height: 20px;
+        margin-top: 15px;
+    }
+
+    /* --- NEW CSS FOR IMAGE --- */
+    .right-image-container {
+      flex-grow: 1; /* Allows the image to take available space */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+      padding: 20px; /* Add some padding around the image */
+      box-sizing: border-box; /* Include padding in element's total width and height */
+    }
+
+    .right-image-container img {
+      max-width: 100%;
+      max-height: 90vh; /* Adjust as needed */
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      object-fit: contain; /* Ensures the image fits without cropping */
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.7); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>LOGIN</h1>
+    <p>Welcome back! Log in to your account </p>
+    <form id="login-form">
+      <div class="input-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Enter your username" required>
+      </div>
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter your password" required>
+      </div>
+      <button class="btn" type="submit">Login</button>
+    </form>
+    <div id="error-container" class="error-message"></div>
+    <div class="footer">
+      Don't have an account? <a href="#">Sign up</a>
+    </div>
+  </div>
+
+  <div class="right-image-container">
+    <img src="maxresdefault.jpg" alt="RBI Bank Login Illustration">
+  </div>
+
+  <script>
+    document.getElementById('login-form').addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      const correctUsername = 'saurabh@oksbi';
+      const correctPassword = 'saurabh@28';
+      
+      const honeyPasswords = [
+        'Saurabh10',
+        'Ssaurabh',
+        'saurabh@50',
+        'saurabh'
+      ]; 
+
+      const enteredUsername = document.getElementById('username').value;
+      const enteredPassword = document.getElementById('password').value;
+      const errorContainer = document.getElementById('error-container');
+      
+      errorContainer.textContent = '';
+
+      if (enteredUsername === correctUsername) {
+        if (enteredPassword === correctPassword) {
+          window.location.href = 'proto_ori.html';
+        } else if (honeyPasswords.includes(enteredPassword)) {
+          window.location.href = 'proto_fake.html';
+        } else {
+          errorContainer.textContent = 'Incorrect username or password.';
+        }
+      } else {
+        errorContainer.textContent = 'Incorrect username or password.';
+      }
+    });
+  </script>
+
+</body>
+</html>
